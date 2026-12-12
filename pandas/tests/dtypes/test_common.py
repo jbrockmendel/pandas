@@ -502,7 +502,7 @@ def test_is_datetime64_any_dtype():
 
     assert com.is_datetime64_any_dtype(np.datetime64)
     assert com.is_datetime64_any_dtype(np.array([], dtype=np.datetime64))
-    assert com.is_datetime64_any_dtype(DatetimeTZDtype("ns", "US/Eastern"))
+    assert com.is_datetime64_any_dtype(DatetimeTZDtype("ns", tz="US/Eastern"))
     assert com.is_datetime64_any_dtype(
         pd.DatetimeIndex([1, 2, 3], dtype="datetime64[ns]")
     )
@@ -519,13 +519,13 @@ def test_is_datetime64_ns_dtype():
     # This datetime array has the wrong unit (ps instead of ns)
     assert not com.is_datetime64_ns_dtype(np.array([], dtype="datetime64[ps]"))
 
-    assert com.is_datetime64_ns_dtype(DatetimeTZDtype("ns", "US/Eastern"))
+    assert com.is_datetime64_ns_dtype(DatetimeTZDtype("ns", tz="US/Eastern"))
     assert com.is_datetime64_ns_dtype(
         pd.DatetimeIndex([1, 2, 3], dtype=np.dtype("datetime64[ns]"))
     )
 
     # non-nano dt64tz
-    assert not com.is_datetime64_ns_dtype(DatetimeTZDtype("us", "US/Eastern"))
+    assert not com.is_datetime64_ns_dtype(DatetimeTZDtype("us", tz="US/Eastern"))
 
 
 @pytest.mark.filterwarnings(
@@ -739,7 +739,7 @@ def test_is_complex_dtype():
         (pd.DatetimeIndex([1, 2]), np.dtype("=M8[ns]")),
         (pd.DatetimeIndex([1, 2]).dtype, np.dtype("=M8[ns]")),
         ("<M8[ns]", np.dtype("<M8[ns]")),
-        ("datetime64[ns, Europe/London]", DatetimeTZDtype("ns", "Europe/London")),
+        ("datetime64[ns, Europe/London]", DatetimeTZDtype("ns", tz="Europe/London")),
         (PeriodDtype(freq="D"), PeriodDtype(freq="D")),
         ("period[D]", PeriodDtype(freq="D")),
         (IntervalDtype(), IntervalDtype()),
