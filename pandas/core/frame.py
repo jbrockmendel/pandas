@@ -1871,6 +1871,7 @@ class DataFrame(NDFrame, OpsMixin):
             columns = create_index(data["columns"], data["column_names"])
             return cls(realdata, index=index, columns=columns, dtype=dtype)
 
+    @deprecate_nonkeyword_arguments(Pandas4Warning, allowed_args=["self", "dtype"])
     def to_numpy(
         self,
         dtype: npt.DTypeLike | None = None,
@@ -7610,6 +7611,7 @@ class DataFrame(NDFrame, OpsMixin):
 
         return res if inplace else res.__finalize__(self)
 
+    @deprecate_nonkeyword_arguments(Pandas4Warning, allowed_args=["self", "periods"])
     def shift(
         self,
         periods: int | Sequence[int] = 1,
@@ -9084,6 +9086,7 @@ class DataFrame(NDFrame, OpsMixin):
         else:
             return result
 
+    @deprecate_nonkeyword_arguments(Pandas4Warning, allowed_args=["self", "subset"])
     def duplicated(
         self,
         subset: Hashable | Iterable[Hashable] | None = None,
@@ -9214,7 +9217,7 @@ class DataFrame(NDFrame, OpsMixin):
             result = self._constructor_sliced(False, dtype=bool, index=self.index)
         elif len(subset) == 1 and self.columns.is_unique:
             # GH#45236 This is faster than get_group_index below
-            result = self[next(iter(subset))].duplicated(keep)
+            result = self[next(iter(subset))].duplicated(keep=keep)
             result.name = None
         else:
             vals = (col._values for name, col in self.items() if name in subset)
@@ -9709,6 +9712,7 @@ class DataFrame(NDFrame, OpsMixin):
             key=key,
         )
 
+    @deprecate_nonkeyword_arguments(Pandas4Warning, allowed_args=["self", "subset"])
     def value_counts(
         self,
         subset: IndexLabel | None = None,
@@ -16604,6 +16608,7 @@ class DataFrame(NDFrame, OpsMixin):
     # ----------------------------------------------------------------------
     # Statistical methods, etc.
 
+    @deprecate_nonkeyword_arguments(Pandas4Warning, allowed_args=["self"])
     def describe(
         self,
         percentiles=None,
