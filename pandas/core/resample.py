@@ -30,7 +30,10 @@ from pandas.errors import (
     AbstractMethodError,
     Pandas4Warning,
 )
-from pandas.util._decorators import set_module
+from pandas.util._decorators import (
+    deprecate_nonkeyword_arguments,
+    set_module,
+)
 from pandas.util._exceptions import find_stack_level
 from pandas.util._validators import validate_min_count
 
@@ -612,6 +615,7 @@ class Resampler(BaseGroupBy[Any], PandasObject):
         return result
 
     @final
+    @deprecate_nonkeyword_arguments(Pandas4Warning, allowed_args=["self"])
     def ffill(self, limit: int | None = None):
         """
         Forward fill the values.
@@ -691,6 +695,7 @@ class Resampler(BaseGroupBy[Any], PandasObject):
         return self._upsample("ffill", limit=limit)
 
     @final
+    @deprecate_nonkeyword_arguments(Pandas4Warning, allowed_args=["self"])
     def nearest(self, limit: int | None = None):
         """
         Resample by using the nearest value.
@@ -749,6 +754,7 @@ class Resampler(BaseGroupBy[Any], PandasObject):
         return self._upsample("nearest", limit=limit)
 
     @final
+    @deprecate_nonkeyword_arguments(Pandas4Warning, allowed_args=["self"])
     def bfill(self, limit: int | None = None):
         """
         Backward fill the new missing values in the resampled data.
@@ -1107,6 +1113,7 @@ class Resampler(BaseGroupBy[Any], PandasObject):
         return self._upsample("asfreq", fill_value=fill_value)
 
     @final
+    @deprecate_nonkeyword_arguments(Pandas4Warning, allowed_args=["self"])
     def sum(
         self,
         numeric_only: bool = False,
@@ -1168,6 +1175,7 @@ class Resampler(BaseGroupBy[Any], PandasObject):
         return self._downsample("sum", numeric_only=numeric_only, min_count=min_count)
 
     @final
+    @deprecate_nonkeyword_arguments(Pandas4Warning, allowed_args=["self"])
     def prod(
         self,
         numeric_only: bool = False,
@@ -1227,6 +1235,7 @@ class Resampler(BaseGroupBy[Any], PandasObject):
         return self._downsample("prod", numeric_only=numeric_only, min_count=min_count)
 
     @final
+    @deprecate_nonkeyword_arguments(Pandas4Warning, allowed_args=["self"])
     def min(
         self,
         numeric_only: bool = False,
@@ -1285,6 +1294,7 @@ class Resampler(BaseGroupBy[Any], PandasObject):
         return self._downsample("min", numeric_only=numeric_only, min_count=min_count)
 
     @final
+    @deprecate_nonkeyword_arguments(Pandas4Warning, allowed_args=["self"])
     def max(
         self,
         numeric_only: bool = False,
@@ -1343,6 +1353,7 @@ class Resampler(BaseGroupBy[Any], PandasObject):
         return self._downsample("max", numeric_only=numeric_only, min_count=min_count)
 
     @final
+    @deprecate_nonkeyword_arguments(Pandas4Warning, allowed_args=["self"])
     def first(
         self,
         numeric_only: bool = False,
@@ -1400,6 +1411,7 @@ class Resampler(BaseGroupBy[Any], PandasObject):
         )
 
     @final
+    @deprecate_nonkeyword_arguments(Pandas4Warning, allowed_args=["self"])
     def last(
         self,
         numeric_only: bool = False,
@@ -1457,6 +1469,7 @@ class Resampler(BaseGroupBy[Any], PandasObject):
         )
 
     @final
+    @deprecate_nonkeyword_arguments(Pandas4Warning, allowed_args=["self"])
     def median(self, numeric_only: bool = False):
         """
         Compute median of groups, excluding missing values.
@@ -1507,6 +1520,7 @@ class Resampler(BaseGroupBy[Any], PandasObject):
         return self._downsample("median", numeric_only=numeric_only)
 
     @final
+    @deprecate_nonkeyword_arguments(Pandas4Warning, allowed_args=["self"])
     def mean(
         self,
         numeric_only: bool = False,
@@ -1564,6 +1578,7 @@ class Resampler(BaseGroupBy[Any], PandasObject):
         return self._downsample("mean", numeric_only=numeric_only)
 
     @final
+    @deprecate_nonkeyword_arguments(Pandas4Warning, allowed_args=["self"])
     def std(
         self,
         ddof: int = 1,
@@ -1628,6 +1643,7 @@ class Resampler(BaseGroupBy[Any], PandasObject):
         return self._downsample("std", ddof=ddof, numeric_only=numeric_only)
 
     @final
+    @deprecate_nonkeyword_arguments(Pandas4Warning, allowed_args=["self"])
     def var(
         self,
         ddof: int = 1,
@@ -1693,6 +1709,7 @@ class Resampler(BaseGroupBy[Any], PandasObject):
         return self._downsample("var", ddof=ddof, numeric_only=numeric_only)
 
     @final
+    @deprecate_nonkeyword_arguments(Pandas4Warning, allowed_args=["self"])
     def sem(
         self,
         ddof: int = 1,
@@ -1749,6 +1766,7 @@ class Resampler(BaseGroupBy[Any], PandasObject):
         return self._downsample("sem", ddof=ddof, numeric_only=numeric_only)
 
     @final
+    @deprecate_nonkeyword_arguments(Pandas4Warning, allowed_args=["self"])
     def ohlc(self, numeric_only: bool = False):
         """
         Compute open, high, low and close values of a group, excluding missing values.
