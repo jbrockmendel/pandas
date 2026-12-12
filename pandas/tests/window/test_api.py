@@ -470,7 +470,7 @@ def test_rolling_max_min_periods(step):
 @pytest.mark.parametrize(
     "method, args",
     [
-        # GH#00000 min(1, 2) silently bound numeric_only=1, engine=2
+        # GH#72993 min(1, 2) silently bound numeric_only=1, engine=2
         ("min", (1, 2)),
         ("count", (False,)),
         ("sum", (False,)),
