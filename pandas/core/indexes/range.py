@@ -31,6 +31,7 @@ from pandas.compat.numpy import function as nv
 from pandas.errors import Pandas4Warning
 from pandas.util._decorators import (
     cache_readonly,
+    deprecate_nonkeyword_arguments,
     set_module,
 )
 from pandas.util._exceptions import find_stack_level
@@ -1627,6 +1628,9 @@ class RangeIndex(Index):
 
     # error: Return type "Index" of "take" incompatible with return type
     # "RangeIndex" in supertype "Index"
+    @deprecate_nonkeyword_arguments(
+        Pandas4Warning, allowed_args=["self", "indices", "axis"]
+    )
     def take(  # type: ignore[override]
         self,
         indices: Sequence[int] | np.ndarray,
