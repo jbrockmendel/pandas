@@ -1,6 +1,8 @@
 import numpy as np
 import pytest
 
+from pandas.errors import Pandas4Warning
+
 import pandas as pd
 import pandas._testing as tm
 from pandas.api.types import CategoricalDtype
@@ -972,3 +974,12 @@ def test_cut_datetime_series_with_intervalindex_bins():
     # ("'<' not supported between int and Timestamp"), a different failure mode
     result_list = pd.cut(list(ser), pd.date_range(ser[0], ser[3]))
     tm.assert_numpy_array_equal(result_list.codes, expected_codes)
+
+
+def test_cut_positional_args_deprecated():
+    # GH#00000
+    msg = "all arguments of cut except for the arguments 'x' and 'bins'"
+    with tm.assert_produces_warning(Pandas4Warning, match=msg):
+        result = pd.cut([1, 2, 3], [0, 2, 4], False)
+    expected = pd.cut([1, 2, 3], [0, 2, 4], right=False)
+    tm.assert_categorical_equal(result, expected)
